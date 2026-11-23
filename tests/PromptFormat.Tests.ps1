@@ -1,0 +1,29 @@
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '../scripts/PromptFormat.ps1')
+
+$fixtures = Join-Path $PSScriptRoot 'fixtures'
+$newProject = Get-Content -LiteralPath (Join-Path $fixtures 'yeni-proje.md') -Encoding utf8 -Raw
+$existingProject = Get-Content -LiteralPath (Join-Path $fixtures 'mevcut-depo.md') -Encoding utf8 -Raw
+$reordered = $newProject -replace '(?ms)^(## Başlangıç.*?)(## Dosya planı.*?)^(?=## İş akışı)', '$2$1'
+$testCases = @(
+    @{ Name = 'Yeni fikir'; Text = $newProject; Expected = '' }
+    @{ Name = 'Mevcut depo'; Text = $existingProject; Expected = '' }
+    @{ Name = 'CRLF satır sonu'; Text = ($newProject -replace '\r?\n', "`r`n"); Expected = '' }
+    @{ Name = 'Bölüm eksik'; Text = $newProject.Replace('## Doğrulama', '### Doğrulama'); Expected = 'Altı bölüm' }
+    @{ Name = 'Bölüm tekrarı'; Text = $existingProject + "`n## Dosya planı`nTekrar"; Expected = 'Altı bölüm' }
+    @{ Name = 'Bölüm sırası'; Text = $reordered; Expected = 'Altı bölüm' }
+    @{ Name = 'Bölüm boş'; Text = ($newProject -replace '(?s)(## Dosya planı).*?(## İş akışı)', "`$1`n`n`$2"); Expected = 'Bölüm boş: Dosya planı' }
+    @{ Name = 'İlk eylem eksik'; Text = $existingProject.Replace('İlk adımım', 'Sonuç'); Expected = 'Son satır' }
+)
+
+foreach ($testCase in $testCases) {
+    $problems = @(Get-PromptFormatProblems -Text $testCase.Text)
+    if (-not $testCase.Expected) {
+        if ($problems.Count) {
+            throw "$($testCase.Name) geçmeliydi: $($problems -join '; ')"
+        }
+    } elseif ($problems.Count -ne 1 -or -not $problems[0].StartsWith($testCase.Expected)) {
+        throw "$($testCase.Name) beklenen hatayı vermedi: $($problems -join '; ')"
+    }
+    Write-Output "GEÇTİ: $($testCase.Name)"
+}
