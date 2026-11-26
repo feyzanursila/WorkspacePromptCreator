@@ -1,15 +1,23 @@
 # Kurulum promptu iş akışı
 
-Prompt hazırlama ile hedefte kurulumu yürütme iki ayrı işlemdir. Bu akışın teslimatı [tek bir prompttur](../prompts/kurulum.md).
+Üretici, [üst promptu](../prompts/ust-prompt.md) kullanarak tek bir kurulum promptu üretir. Kullanıcı promptu ve zorunlu ANEW ekini verdiği yeni hedef oturumunda Workspace kurulumu başlar.
 
-| Aşama | Giriş ve iş | Çıktı ve sıra |
-| --- | --- | --- |
-| Analiz | Kullanıcı fikri, hedef depo veya arşiv verir. Önce geçerli talimatları bul. Sonra işe etki eden giriş belgeleri, manifestler, CI ve komutları incele. Yerleşik hedefi arşivdeki örneklerden ayır. | Amaç, kullanıcı, ilk teslimat, kapsam dışı işler, dil/mod, ekip, teknoloji, mevcut komutlar ve kaynakları. Önemli açık kararda kullanıcıya dön. |
-| Plan | Hedef ve kapsam belli. Mevcut dosyaların karşılığını bul. Gerekiyorsa uygulanabilir seçenekler, öneri ve etkisini göster. | Kısa dosya planı, onay yüzeyleri, rol ve ölçüt–kanıt eşlemesi. Yetki veya mimari belirsizse açık karar bekle. |
-| Yazım | Kullanıcı kapsamı vermiş veya onaylamış. Düşük etkili kararların varsayımı belli. | Proje bilgileriyle doldurulmuş tek taslak. Başka bir sohbet gerektirmeyen dosya yolları ve ilk somut adım. |
-| İnceleme | Taslak, hedef özeti ve kaynaklar mevcut. | Bağımsız incelemeci kapsam sapması, uydurma komut, gereksiz dosya, belirsiz yetki ve sahipsiz adım için kanıtlı bulgu döndürür. Önemli bulguda kullanıcı karar verir, düzeltme tekrar incelenir. |
-| Doğrulama | İncelenmiş güncel taslak ve kabul ölçütleri var. | Ölçüt başına kanıt. Hedefte çalıştırılmamış kontrolün nedeni ve gereken girdi. Hazırsa kullanıcıya tek kopyalanabilir blok, sonunda hedefte yapacağı ilk adım. |
+## Keşif ve karar
 
-Mevcut depoda aynı belgeleri ve komutları yeniden kullan. İlgili aktif kayıt varsa devam et. Yeni projede ilk teslimat için küçük dosya seti öner. Henüz seçilmeyen yığın için yalnız gereken karar ve öneriyi yaz. Var olmayan dosyaları “oluşturulacak”, görülmemiş dosyaları “doğrulanacak” olarak ifade et.
+1. Konuyu, hedef kökü ve varsa ekleri belirle. Mevcut hedefte önce geçerli talimatları, sonra giriş belgelerini, manifest veya araç ayarlarını, testleri, CI ve ilgili iş kayıtlarını incele. Kullanıcı niyetini, hedefteki gerçekleri ve ANEW örneklerini kaynaklarıyla kaydet. ANEW üreticiye de verilmişse sürümü ve işe yarayan bölümleri incele. Diğer durumda ekin gerçek sürümünü hedef oturumunda belirlet.
+2. İlk teslimat ve doğrulama açısından seçenekleri kısa değerlendir. Önemli açık karar varsa anlayışını özetle ve toplam en fazla üç kısa soru sor. Uygun sorularda 2–3 anlamlı şık, önerin ve kısa gerekçe ver. Şık seçme aracı varsa kullan, yoksa harfli seçenekleri göster. Serbest yanıtı kabul et ve cevabı bekle. Girdi yeterliyse doğrudan plan, yazım ve teslim aşamalarına geç.
+3. Kullanıcı kararlarını ilk teslimata, sorumluya, dosya planına veya kritik davranışın testine bağla. Düşük etkili, geri alınabilir tercihleri varsayım olarak yaz. [Örnek konuşmalar](../prompts/ornekler.md) iki doğrudan yanıtı ve kararla tamamlanan bir akışı gösterir.
 
-Hedefin temel amacı veya sahipliği belirsizse en çok 1–3 kısa soru sor. Yanıt beklerken bağımsız kaynak incelemesini sürdür. Karar alınmadan bağımlı işi uygulama. Haricî işlemler için mevcut kullanıcı yetkisini kontrol et. [Engel ve sapma rehberine](KURTARMA.md) göre ilerle.
+Örneğin “Yerel randevu aracı” için yalnız personelin kullanacağı bir akış tek takvim ve çakışma testi gerektirebilir. Hastalara açılan akışta buna randevu talebi, erişim ve uçtan uca kullanıcı akışı da eklenir. Seçim dosya planına, rol kartlarına ve kabul ölçütlerine yansır.
+
+## Plan, yazım ve teslim
+
+| Aşama | Çıktı ve giriş koşulu |
+| --- | --- |
+| Plan | Keşif tamamlanmış, önemli açık kararlar cevaplanmış. Yeni veya mevcut hedefe göre kısa dosya planı, rol/devri, kalite ölçütü ve kanıtı hazırla. Mevcut karşılıkları, oluşturulacak dosyaları ve hedefte doğrulanacak öğeleri işaretle. |
+| Yazım | Kapsam, proje bilgileri ve varsayımlarla tek taslak yaz. Kararlar, zorunlu ANEW eki, hedef okuma sırası, Workspace teslimatı, rol devri, ölçüt ve kanıt taslakta yer alır. Küçük iş için kısa maddeler, kapsamlı dosya kurulumu için [altı bölümlü şablon](../prompts/kurulum.md) kullanılabilir. |
+| Bağımsız inceleme | İstek, karar özeti, kaynak başvuruları ve taslağı salt okunur incelemeciye devret. Kapsam, kaynak/yetki ayrımı, gerçek dosyalar, rol bağımsızlığı ve hedefteki ilk eylem denetlenir. Etkili bir bulguda kullanıcı karar verir ve düzeltme yeniden incelenir. |
+| Doğrulama | Doğrulayıcı taslak ile [kabul sözleşmesini](../docs/KALITE.md) eşler. Altı bölümlü çıktı seçilmişse biçim kontrolünü de çalıştır. Çalıştırılmamış hedef kontrolünün durumu ve gereken girdi yazılır. |
+| Teslim | Sonucu tek kopyalanabilir blok olarak sun. Son satır hedef araçta promptu ANEW ekiyle kullanacak kişinin ilk eylemidir. |
+
+Hedef oturumda yeni karar gerektiğinde yalnız o kararı sor. Mevcut hedefte geçerli dosyaları ve komutları yeniden kullan, aynı işe ait aktif kaydı sürdür. Yeni projede konuya hizmet eden küçük ama tam bir iskelet kur. Engelleri ve bağımsız inceleme sınırını [kurtarma akışına](KURTARMA.md) göre kaydet.

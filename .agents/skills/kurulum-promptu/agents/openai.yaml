@@ -1,5 +1,5 @@
 interface:
   display_name: "Kurulum promptu"
-  short_description: "Proje bağlamından Codex kurulum promptu hazırla"
+  short_description: "İşe ve araca uygun ANEW Workspace promptu üret"
 policy:
   allow_implicit_invocation: false

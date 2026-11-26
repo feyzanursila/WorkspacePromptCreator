@@ -1,6 +1,6 @@
 ---
 name: kurulum-promptu
-description: Bir proje fikri veya mevcut depo için tek kopyalanabilir çalışma alanı kurulum promptu hazırlar.
+description: Kısa fikir, ayrıntılı iş tarifi veya mevcut depo isteğinden işe ve araca uygun tek ANEW referanslı Workspace kurulum promptu üretir.
 ---
 
-Önce kök `AGENTS.md`, ardından `docs/PROJE.md` ve `workflows/PROMPT.md` dosyalarını oku. Proje fikrini, mevcut hedefi ve referans eklerini ayır. Plan, yazım, bağımsız inceleme ve doğrulama için akışı uygula. Çıktı sözleşmesi `prompts/kurulum.md` dosyasındadır.
+Önce kök `AGENTS.md` dosyasını oku. Üretim için `prompts/ust-prompt.md` metnini, inceleme ve doğrulama için `workflows/PROMPT.md` akışını uygula. Kullanıcı kısa fikir, iş tarifi veya hedef depo verebilir. Girdi yeterliyse tek hedef promptunu doğrudan teslim et. Önemli açık karar varsa üst prompttaki soru sınırını uygula. Hedef oturum için ANEW eki her çıktıda zorunludur.

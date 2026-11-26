@@ -1,10 +1,15 @@
 #requires -Version 7.0
 param(
     [switch]$Hizli,
-    [string]$PromptPath
+    [string]$PromptPath,
+    [switch]$Anew
 )
 
 $ErrorActionPreference = 'Stop'
+if ($Anew -and -not $PromptPath) {
+    throw 'ANEW profili için -PromptPath ile denetlenecek promptu belirt.'
+}
+
 $root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot 'PromptFormat.ps1')
 $skillSettings = '.agents/skills/kurulum-promptu/agents/openai.yaml'
@@ -18,7 +23,9 @@ $required = @(
     'docs/REFERANS-ANALIZI.md'
     'workflows/PROMPT.md'
     'workflows/KURTARMA.md'
+    'prompts/ust-prompt.md'
     'prompts/kurulum.md'
+    'prompts/ornekler.md'
     'specs/README.md'
     '.agents/skills/kurulum-promptu/SKILL.md'
     $skillSettings
@@ -70,11 +77,15 @@ if (-not $Hizli) {
 }
 if ($PromptPath) {
     $prompt = Get-Content -LiteralPath $PromptPath -Raw -Encoding utf8
-    $problems = @(Get-PromptFormatProblems -Text $prompt)
+    $problems = @(Get-PromptFormatProblems -Text $prompt -Anew:$Anew)
     if ($problems.Count) {
         throw ($problems -join [Environment]::NewLine)
     }
-    Write-Output 'GEÇTİ: verilen promptun biçimi.'
+    if ($Anew) {
+        Write-Output 'GEÇTİ: verilen promptun ANEW biçimi.'
+    } else {
+        Write-Output 'GEÇTİ: verilen promptun biçimi.'
+    }
 }
 
 if ($Hizli) {

@@ -1,14 +1,14 @@
 # WorkspacePromptCreator
 
-Bir proje fikrini veya mevcut yazılım deposunu, yeni bir Codex oturumunda kullanılabilecek kurulum promptuna dönüştürür. Prompt, hedef projenin kapsamını, giriş dosyalarını, onay noktalarını, doğrulamasını ve devrini tanımlar. Varsayılan yaklaşım Türkçe görüşme ve hafif iş akışıdır.
+Kısa bir fikirden, ayrıntılı bir iş tarifinden veya mevcut depodan tek ANEW referanslı Workspace kurulum promptu üretir. Sonucu önemli ölçüde değiştirecek bir karar açıksa en fazla üç kısa soru sorar. Sonuç, işe ve araca uygun ilk teslimatı, sorumlulukları, doğrulamayı ve dosyadan devri tanımlar.
 
 ## Başla
 
-1. Bu klasörü Codex'te aç ve `$kurulum-promptu` ile proje fikrini veya hedef depo yolunu ver. Beceri erişilemiyorsa aynı istekte [AGENTS.md](AGENTS.md) ve [prompt iş akışını](workflows/PROMPT.md) belirt.
-2. Kapsamı ya da mimariyi etkileyen açık kararlar varsa önerileri değerlendir. Kaynak belgeleri incelemek ve kurulum yapmak için yetkili hedefi gerektiğinde belirt.
-3. Hazırlanan tek promptu hedef projenin kökünde açılan yeni oturuma yapıştır.
+1. Depoyu Codex’te açıp `$kurulum-promptu` ile veya doğrudan isteyerek konunu, iş tarifini ya da hedef depo yolunu ver.
+2. Önemli bir karar açıksa önerili seçeneklerden birini seç veya kendi cevabını ver. Girdi yeterliyse ilk yanıtta tek kopyalanabilir prompt alırsın.
+3. Üretilen promptu hedef aracında yeni bir oturuma yapıştır ve **ANEW arşivini ekle**. Dosya erişimi olan araçta oturumu hedef kökünde aç. Sohbet aracında hedef, kopyalanabilir Workspace içeriği üretir.
 
-Örnek istek: “Mevcut sipariş API depomu incele. Codex için hafif bir çalışma alanı promptu hazırla. İlk teslimat ve doğrulama ölçütleri README ile test komutlarına dayansın.”
+Başka bir yapay zekâ aracında üretim yapmak için [üst promptun](prompts/ust-prompt.md) tamamını ve iş tarifini ver. E-posta, belirsiz randevu projesi ve mevcut depoda kod değişikliği için [örnek konuşmalar](prompts/ornekler.md) bulunur.
 
 ## Kontroller
 
@@ -17,9 +17,10 @@ PowerShell 7 ile:
 ```powershell
 pwsh -NoProfile -File ./scripts/check.ps1
 pwsh -NoProfile -File ./scripts/check.ps1 -Hizli
+pwsh -NoProfile -File ./scripts/check.ps1 -PromptPath ./tests/fixtures/anew-yeni-proje.md -Anew
 ```
 
-Tam kontrol depo bağlantılarını, rol ayarlarını ve prompt biçiminin olumlu ve olumsuz örneklerini sınar. Hazır bir promptun iç metnini UTF-8 dosyaya kaydettiysen aynı komuta `-PromptPath <dosya>` ekleyebilirsin.
+Tam kontrol depo bağlantılarını, rol ayarlarını ve altı bölümlü kurulum promptu biçiminin olumlu ve olumsuz örneklerini sınar. `-PromptPath <dosya>` bu biçimdeki UTF-8 iç metni denetler. `-Anew` seçeneği zorunlu ek satırı ile rol ve kanıt tablolarını da kontrol eder. Diğer çıktı yapılarını [kalite sözleşmesiyle](docs/KALITE.md) değerlendir.
 
 - [Proje kapsamı](docs/PROJE.md)
 - [Rol kartları](docs/ROLLER.md)

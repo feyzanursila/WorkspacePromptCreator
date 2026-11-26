@@ -1,27 +1,44 @@
 # Kurulum promptu şablonu
 
-Son yanıtta şablonu gerçek bilgilerle doldur ve tek kopyalanabilir blok sun. Aşağıdaki altı başlık içeriğin sözleşmesidir. Yönlendirme metnini çıktıdan çıkar. Mevcut/draft ve doğrulanmış/varsayılmış bilgileri açıkça belirt. Başlıkların sonunda ilk eylemi belirleyen `İlk adımım` cümlesi olsun.
+[Üst promptun](ust-prompt.md) kapsamlı bir dosya kurulumu için kullanabileceği altı bölümlü çıktı biçimi. Dosya planı, rol devri veya ölçüt tablosu ayrıntı gerektirdiğinde başlıkları kullan. Altı bölümlü denetim için bu başlıkları, `Zorunlu ek: ANEW` satırını, tablo başlıklarını, rol adlarını ve durum değerlerini koru. Yönlendirmeleri doğrulanmış proje bilgileriyle hedef oturumu talimatlarına dönüştür. Tam örnekler [yeni proje](../tests/fixtures/anew-yeni-proje.md) ve [mevcut depo](../tests/fixtures/anew-mevcut-depo.md) dosyalarındadır.
 
 ## Proje ve kapsam
 
-Proje amacı, hedef kullanıcı, ilk kullanılabilir teslimat ve başarı ölçütlerini yaz. Yeni proje veya mevcut depo olduğunu belirt. Hedef araç, çalışma modu, görüşme ve belge dili, ekip kararları, teknoloji, bağlayıcı kısıtlar ve kapsam dışını yaz. Açık karar için öneri ve gerekçe ekle.
+Konu, hedef kullanıcı, ilk teslimat, başarı davranışı ve kararlaştırılan sınırları yaz. Kullanıcının seçimlerini ve düşük etkili varsayımları işaretle. Hedefin yeni veya mevcut olduğunu, çalışma modunu, aracı, görüşme ve belge dilini, bilinen teknolojiyi veya hedefte verilecek teknoloji kararını kaydet. Hedef oturumu, dosya tabanlı bir Workspace kurup ilk işi devredecek.
 
 ## Başlangıç
 
-Hedef kökü doğrulat. Geçerli talimatlar, giriş belgeleri, yapılandırma ve devam eden işler için gerçek yolları okuma sırasıyla ver. Codex için kısa `AGENTS.md` giriş noktası kullan. Varsa yapısını ve geçerli kurallarını koru.
+- Zorunlu ek: ANEW
+- Hedef kökü ve geçerli talimatları önce oku. Sonra ekli ANEW arşivine erişimi doğrula. Ek eksik, okunamıyor veya gerekli çekirdek belgeler yoksa dosya değişikliğinden önce erişilebilir bir ek iste.
+- Ekte `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, `docs/roles/` ve `docs/testing.md` dosyalarından sürümü, rol sözleşmesini ve kontrol modelini çıkar. Eki hedefe yerleştirmeden incele. Arşiv içeriğini referans olarak kullan. Yürütme ve yazma yetkisini kullanıcıdan ve geçerli hedef kurallarından al. Çelişen arşiv adımını referans farkı olarak kaydet ve geçerli hedef kuralını uygula.
+- Mevcut hedefte gerçek dosyaları okuma sırasıyla ver. Yerleşik süreçleri, yığını, komutları ve aktif işi doğrula. Bilinen kararları tekrar sormadan yeni ve önemli çakışmaları kullanıcıya getir.
 
 ## Dosya planı
 
-Her gerekli yol için amacı, doldurulacak bilgiyi ve mevcut karşılığını yaz. Yeni projede küçük başla. Mevcut depoda bağlamı ilgili belgelerde tut. ADR, ayrıntılı roller ve entegrasyonları ihtiyaç olan yerde kullan.
+Her dosya veya mevcut karşılığı için yolu, amacı ve konuya özgü ilk içeriği yaz. Yeni hedefte kısa `AGENTS.md` giriş noktası, proje bağlamı ve kurallar, rol kartları, spec ve plan şablonları, iş akışı ve tek doğrulama girişi planla. Uygun olduğunda küçük ilk iş taslağını ekle. Mevcut hedefte bu işlevleri karşılayan yolları yeniden kullan veya gerekli bölümleri birleştir. Aynı kurulum tekrarlandığında dosya ve iş kimliklerini kontrol et, ilgili işi kaldığı yerden sürdür. Yetkili Workspace kurulumunu bu dosya planıyla yap. Önemli çakışmada seçenek ve öneriyle karar bekle. İlk ürün değişikliği, kendi spec ve plan kararları üzerinden başlar.
 
 ## İş akışı
 
-Analiz, plan, uygulama, bağımsız inceleme ve doğrulamayı giriş, çıktı, onay sahibi ve devir ile yaz. Etkili kapsam/mimari kararları ve yayın işlemleri için açık yetki şartını belirt. İncelemeciye dosya yollarını ve kanıtları ver.
+Rolleri kullanıcı konusuna uyarla. Her satırdaki iş, çıktı ve devir bilgisini hedef dosyalarıyla somutlaştır. Tasarım, veri, entegrasyon veya içerik üretimi gibi konuya özgü katmanlar varsa her birine sorumlu, teslimat ve kabul kanıtı bağla. Uzmanlık gerektiren bir aşamayı ilgili rol altında veya ek bir rol olarak tanımla.
+
+| Rol | Girdi | İş ve çıktı | Onay veya durma koşulu | Devir |
+| --- | --- | --- | --- | --- |
+| Analist | Konu ve keşif kararları | Alan kurallarını, ilk kapsamı ve test edilebilir davranışları spec’e yaz | Spec kararı kullanıcıda | Onaylı spec → Developer |
+| Developer / Uygulayıcı | Onaylı spec | Ölçüt–test eşlemesiyle plan yaz, plan onayından sonra uygulama ve uygun testleri üret | Plan onayı ve kontrol kanıtı | Plan, değişiklik ve kontrol sonucu → İncelemeci |
+| Bağımsız İncelemeci | Spec, plan, diff ve kurallar | Salt okunur incele, dosya konumu ve etkiyle bulgu ver | Bulguyu kullanıcı değerlendirir | Bulgu ve kararlar → Developer veya QA |
+| QA / Tester | Ölçütler, diff, testler ve bulgu kararları | Normal, sınır, hata ve regresyon senaryolarından uygun olanları bağımsız yürüt, ölçüt–kanıt tablosunu doldur | Kanıtı eksik ölçütü açık kaydet | QA sonucu → Kullanıcı |
+| Kullanıcı | Spec, plan, bulgular ve QA kanıtı | Kapsam, uygulama, bulgu ve teslim kararını kaydet | Teslim ve haricî işlemler kullanıcı yetkisiyle | Dosya durumları → Sonraki oturum |
+
+İş kimliğini, spec ve plan durumunu, diff’i, bulgu kararlarını, komut sonucunu ve sıradaki rolü dosyalarla devret. Bağımsız inceleme ve QA temiz oturumdan veya ayrı yetkili ajandan çalışır. `lite` analiz ve geliştirmeyi aynı oturumda yürütebilir. `strict` aşamaları ayrı rol oturumlarına ayırır. Hedefte yürüyecek ilk aşamayı seçilen moda ve mevcut iş durumuna bağla.
 
 ## Doğrulama
 
-Ölçüt başına test/derleme/kalite kontrol komutu, dosya veya tekrarlanabilir gözlem bağla. Mevcut komutu doğru işletim sistemi ve kabukta ver. Sonucu bilinen kontrollerin gerçek durumunu yaz. Kontrol çalışmadıysa nedeni ve gereken girdiyi ekle.
+Workspace’in giriş bağlantıları, rol/şablonları ve temiz oturumdan işe devamı için ölçüt ekle. Her proje davranışını bir test, çalıştırılabilir komut veya tekrarlanabilir gözleme eşle. Yazılımda gerçek hedef yığınına göre derleme, lint ve uygun düzeyde test seç. Yazılım dışı işte örnek çıktı, izlenebilir kaynak veya tekrarlanabilir inceleme kullan. Hızlı kontrolü iterasyona, tam kontrolü teslim kanıtına bağla. Hedef kabuğuna uygun komutları kullan. ANEW betiklerini seçersen uyumlu ortam, yetki ve gerçek yapılandırmayı doğrula. Komutu, çalıştırma koşulunu ve çıktıya başvuruyu yaz. Durumu gerçek sonuca göre `Geçti`, `Kaldı`, `Bekliyor` veya `Engelli` olarak yaz. Eksik altyapı, erişim ve rol engelini nedeniyle ve gereken girdiyle açıkla.
+
+| Ölçüt | Yöntem ve komut/gözlem | Durum | Kanıt |
+| --- | --- | --- | --- |
+| Workspace girişinden ilk iş ve doğru kontrol bulunur | Temiz oturumda giriş dosyası, aktif iş ve doğrulama yolunu izle | Bekliyor | Hedefte izlenecek dosyaların yolları |
 
 ## Devam ve ilk adım
 
-Kararların ve devam eden işlerin tutulduğu yeri belirt. Engelleri, etkisini, seçenekleri ve önerilen adımı yaz. Son cümleye “İlk adımım” ile başla ve kullanıcının hedefte yapacağı somut eylemi, mümkünse ilk dosya veya komutla ver.
+Kararların, spec ve planın, QA kanıtının ve sıradaki işin hangi dosyalarda tutulduğunu yaz. Kurulum onayına, açık engellere ve seçilen modun ilk rolüne işaret et. Son satırı `İlk adımım` ile başlat ve kullanıcının promptu ANEW ekiyle hedef kökte açacağı somut eylemi ver.
