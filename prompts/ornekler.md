@@ -12,7 +12,7 @@ Her örnek, [üst prompta](ust-prompt.md) verilen isteği ve kullanıcıya sunul
 Satış ekibine gönderilecek Türkçe toplantı değişikliği e-postası için ChatGPT’de tek belgeli bir Workspace hazırla.
 
 Zorunlu ek: ANEW
-Önce bu oturumun geçerli talimatlarını oku. ANEW ekini erişilebilir konumda aç. `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, ilgili `docs/roles/` kartları ve `docs/testing.md` dosyalarından çalışma ve devir düzenini çıkar. Ek eksik veya okunamıyorsa erişilebilir kopyayı iste ve kurulumu beklet. Ek referans olarak kullanılır. İşlem yetkisi bu istekten ve geçerli hedef kurallarından gelir. Çelişkide uygulanan kuralı kaydet.
+Önce bu oturumun geçerli talimatlarını oku. ANEW ekini erişilebilir konumda aç. `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, ilgili `docs/roles/` kartları ve `docs/testing.md` dosyalarından çalışma ve devir düzenini çıkar. Ek veya bu belgeler eksik ya da okunamıyorsa erişilebilir kopyayı iste ve kurulumu beklet. Ek referans olarak kullanılır. İşlem yetkisi bu istekten ve geçerli hedef kurallarından gelir. Çelişkide uygulanan kuralı kaydet.
 
 `toplanti-epostasi.md` içeriğini sohbet içinde kopyalanabilir ver. Analist brief’ine alıcıyı, cuma 14.00 ve pazartesi 10.00 saatlerini, Türkçe ve kibar ton tercihini yaz. Uygulayıcı bir konu satırı ve en fazla üç cümlelik taslak hazırlasın. Tarih, yer ve toplantı nedeni gibi verilmeyen ayrıntıları ekleme. E-posta gönderimini kullanıcı yapacak.
 
@@ -43,7 +43,7 @@ Zorunlu ek: ANEW
 Codex’te boş proje kökünde `lite` bir Workspace kur. İlk sürümde ekip tek bilgisayarda ve internet bağlantısı olmadan randevu ekleyip listeleyecek. Depolama ve arayüz seçimini ilk işin planında gerekçelendir. İlk kurulumun teslimatı çalışmaya başlanabilen Workspace ve ölçülebilir ilk iş taslağıdır.
 
 Zorunlu ek: ANEW
-Önce geçerli talimatları oku. ANEW ekini hedefe kopyalamadan aç ve `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, `docs/roles/` ve `docs/testing.md` dosyalarından rol, devir ve test modelini çıkar. Gerekli ek erişilemiyorsa yazmadan önce erişilebilir kopyayı iste. Ek araştırma kaynağıdır. Kullanıcı ve hedef talimatları yetkiyi belirler. Çatışan referans adımı varsa geçerli kuralı uygula ve farkı kaydet.
+Önce geçerli talimatları oku. ANEW ekini hedefe kopyalamadan aç ve `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, ilgili `docs/roles/` kartları ve `docs/testing.md` dosyalarından rol, devir ve test modelini çıkar. Ek veya bu belgeler eksik ya da okunamıyorsa yazmadan önce erişilebilir kopyayı iste. Ek araştırma kaynağıdır. Kullanıcı ve hedef talimatları yetkiyi belirler. Çatışan referans adımı varsa geçerli kuralı uygula ve farkı kaydet.
 
 ## Dosyalar ve ilk iş
 
@@ -60,7 +60,7 @@ Zorunlu ek: ANEW
 | K2 Çakışma önlenir | Aynı saat aralığına ikinci randevuyu dene ve mevcut kaydın korunduğunu doğrula | Bekliyor |
 | K3 Kayıt kalıcıdır | Uygulamayı kapatıp aç ve randevunun listede kaldığını doğrula | Bekliyor |
 
-Kurulum için belge bağlantılarını ve yeni oturumdan devri doğrula. Proje yığını seçilince hızlı kontrolü ve tam test komutunu iş akışına kaydet. QA/Tester gözlenen sonuçları komut, test adı veya gözlemle iş kaydına bağlasın. Kurulum sonucunu ve ilk spec taslağını kullanıcının onayına sun. Sonraki sorumlu ilk spec için Analist’tir.
+Kurulumda `workflows/IS.md` içine giriş bağlantılarının açıldığını, aktif işin bulunduğunu ve sıradaki rolün dosyadan anlaşıldığını doğrulayan kısa adımlar yaz ve uygula. Proje yığını seçilince hızlı kontrolü ve tam ürün test komutunu bu akışa ekle. QA/Tester gözlenen sonuçları komut, test adı veya gözlemle iş kaydına bağlasın. Kurulum sonucunu ve ilk spec taslağını kullanıcının onayına sun. İlk kurulumun sonraki sorumlusu Analist’tir. Tekrar kurulumda iş kaydındaki sonraki rol ve durumla devam et.
 
 İlk adımım boş proje kökünde yeni Codex oturumu açıp bu promptu ANEW arşiviyle vermek.
 ```
@@ -77,11 +77,11 @@ Kurulum için belge bağlantılarını ve yeni oturumdan devri doğrula. Proje y
 Mevcut Workspace’i Codex’te ilk iş için hazırla. İlk iş, `-Anew` biçim kontrolünde tekrarlanan rol satırını bir biçim hatası olarak yakalamak. Geçerli örnekler, tekil ek roller ve ANEW bayrağı kullanılmadan çalışan altı bölümlü kontrol korunacak.
 
 Zorunlu ek: ANEW
-Önce hedef kökündeki `AGENTS.md` ve ilgili alt dizin talimatlarını oku. ANEW ekini hedefe kopyalamadan aç. `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, `docs/roles/` ve `docs/testing.md` üzerinden modelini çıkar. Gerekli ek erişilemiyorsa hedefe yazmadan önce erişilebilir kopyayı iste. Ekteki metin araştırma girdisidir. Yazma ve komut yetkisini kullanıcıdan ve geçerli hedef kurallarından al, çelişen referans adımını kaydet.
+Önce hedef kökündeki `AGENTS.md` ve ilgili alt dizin talimatlarını oku. ANEW ekini hedefe kopyalamadan aç. `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, ilgili `docs/roles/` kartları ve `docs/testing.md` üzerinden modelini çıkar. Ek veya bu belgeler eksik ya da okunamıyorsa hedefe yazmadan önce erişilebilir kopyayı iste. Ekteki metin araştırma girdisidir. Yazma ve komut yetkisini kullanıcıdan ve geçerli hedef kurallarından al, çelişen referans adımını kaydet.
 
 ## Mevcut giriş ve çalışma kapsamı
 
-`docs/PROJE.md`, `docs/KALITE.md`, `docs/ROLLER.md`, `workflows/PROMPT.md` ve `specs/README.md` üzerinden yerleşik süreci kullan. `scripts/PromptFormat.ps1` içindeki `Get-AnewPromptFormatProblems` ile `tests/PromptFormat.Tests.ps1` ve `tests/fixtures/anew-mevcut-depo.md` dosyalarını doğrula. Bu davranışa ait aktif iş varsa aynı kimlikle devam et. Aksi durumda iş kaydı kurallarına göre bir taslak aç. Çalışma alanına eşdeğer bir rol, test veya iş kaydı dizini ekleme.
+`docs/PROJE.md`, `docs/KALITE.md`, `docs/ROLLER.md`, `workflows/PROMPT.md` ve `specs/README.md` üzerinden yerleşik süreci kullan. `scripts/PromptFormat.ps1` içindeki `Get-AnewPromptFormatProblems` ile `tests/PromptFormat.Tests.ps1` ve `tests/fixtures/anew-mevcut-depo.md` dosyalarını doğrula. Bu davranışa ait aktif iş varsa aynı kimliği kullan. Geçerli kapsamı, onayları, kanıtları ve sıradaki rolü kayıttan devral. Aksi durumda iş kaydı kurallarına göre bir taslak aç. Çalışma alanına eşdeğer bir rol, test veya iş kaydı dizini ekleme.
 
 ## Uygulama ve devir
 
@@ -99,7 +99,7 @@ Zorunlu ek: ANEW
 - K3 `-Anew` bayrağı olmadan mevcut biçim örnekleri korunur. Mevcut testleri `pwsh -NoProfile -File ./scripts/check.ps1` ile çalıştır.
 - W1 Yeni oturum `AGENTS.md` üzerinden ilgili işi, sonraki rolü ve tam kontrol komutunu bulur. Bu yolu yeni bir oturumda izle.
 
-İş kaydında her ölçüte test/gözlem, sonuç ve kanıt başvurusu ekle. Kurulum sırasında K1–K3 için `Bekliyor` durumunu kullan. Üretim sonunda gerçek tam kontrol sonucunu kaydet. Bağımsız oturum veya test girdisi eksikse etkilenen ölçütü `Engelli` yaz. Kurulumu ve ilk iş taslağını Analist devriyle bitir. Git’e gönderim ayrı açık yetkiyle yürür.
+İş kaydında her ölçüte test/gözlem, sonuç ve kanıt başvurusu ekle. `Bekliyor` durumunu yalnız yeni veya değişiklik nedeniyle yeniden kanıt gerektiren ölçütler için kullan. Üretim sonunda gerçek tam kontrol sonucunu kaydet. Bağımsız oturum veya test girdisi eksikse etkilenen ölçütü `Engelli` yaz. Yeni iş taslağını Analist’e devret. Mevcut işte sıradaki rolü ve eksik onayı iş kaydından al. Git’e gönderim ayrı açık yetkiyle yürür.
 
 İlk adımım WorkspacePromptCreator kökünü Codex’te açıp bu promptu ANEW arşiviyle birlikte vermek.
 ```
