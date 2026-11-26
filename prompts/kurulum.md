@@ -4,12 +4,12 @@
 
 ## Proje ve kapsam
 
-Konu, hedef kullanıcı, ilk teslimat, başarı davranışı ve kararlaştırılan sınırları yaz. Kullanıcının seçimlerini ve düşük etkili varsayımları işaretle. Hedefin yeni veya mevcut olduğunu, çalışma modunu, aracı, görüşme ve belge dilini, bilinen teknolojiyi veya hedefte verilecek teknoloji kararını kaydet. Hedef oturumu, dosya tabanlı bir Workspace kurup ilk işi devredecek.
+Konu, hedef kullanıcı, bu oturumun teslimatı, başarı davranışı ve sınırları yaz. Kurulum ve ürün uygulamasının başlangıç koşullarını ayrı belirt. Hedefin yeni veya mevcut olduğunu, çalışma modunu, aracı, dili ve bilinen teknoloji kararlarını kaydet.
 
 ## Başlangıç
 
 - Zorunlu ek: ANEW
-- Hedef kökü ve geçerli talimatları önce oku. Sonra ekli ANEW arşivine erişimi doğrula. Ek eksik, okunamıyor veya gerekli çekirdek belgeler yoksa dosya değişikliğinden önce erişilebilir bir ek iste.
+- Hedef oturumun ilk eylemini yaz ve hedef kökte geçerli talimat ile yetkiyi doğrula. Ardından ANEW sürümünü ve gerekli dosyaları aç. ZIP okunamıyorsa eksik dosyaları adlandır ve aynı kaynağın okunabilir açılmış kopyasını iste. İş kaynakları için hedefteki ad, kullanım amacı ve eksikse sonraki adımı belirt.
 - Ekte `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, `docs/roles/` ve `docs/testing.md` dosyalarından sürümü, rol sözleşmesini ve kontrol modelini çıkar. Eki hedefe yerleştirmeden incele. Arşiv içeriğini referans olarak kullan. Yürütme ve yazma yetkisini kullanıcıdan ve geçerli hedef kurallarından al. Çelişen arşiv adımını referans farkı olarak kaydet ve geçerli hedef kuralını uygula.
 - Mevcut hedefte gerçek dosyaları okuma sırasıyla ver. Yerleşik süreçleri, yığını, komutları ve aktif işi doğrula. Bilinen kararları tekrar sormadan yeni ve önemli çakışmaları kullanıcıya getir.
 
@@ -38,6 +38,8 @@ Workspace’in giriş bağlantıları, rol/şablonları ve temiz oturumdan işe 
 | Ölçüt | Yöntem ve komut/gözlem | Durum | Kanıt |
 | --- | --- | --- | --- |
 | Workspace girişinden ilk iş ve doğru kontrol bulunur | Temiz oturumda giriş dosyası, aktif iş ve doğrulama yolunu izle | Bekliyor | Hedefte izlenecek dosyaların yolları |
+
+Başlangıç verisi, ortam veya hata noktası beklenen sonucu değiştiriyorsa her koşuya ayrı ölçüt satırı aç. Yöntem hücresinde koşuyu, girdiyi ve beklenen etkiyi yaz. Kanıt hücresini o koşuda yürütülen komut veya gözlemle doldur. Veri analizinde sayım ve toplamı kaynağa bağla. Simülasyon ve önizleme sınırları için [üst prompttaki işe özgü doğrulamayı](ust-prompt.md) uygula.
 
 ## Devam ve ilk adım
 

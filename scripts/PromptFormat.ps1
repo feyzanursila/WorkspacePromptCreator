@@ -86,8 +86,10 @@ function Get-AnewPromptFormatProblems {
     $evidenceHeader = '| Ölçüt | Yöntem ve komut/gözlem | Durum | Kanıt |'
     $evidenceRows = @(Get-PromptTableRows -Section $Content['Doğrulama'] -Header $evidenceHeader -ColumnCount 4)
     $states = @('Bekliyor', 'Geçti', 'Kaldı', 'Engelli')
+    $observedStates = @('Geçti', 'Kaldı')
     $invalidEvidence = @($evidenceRows | Where-Object {
-        $_.Cells.Count -ne 4 -or $_.Cells -contains '' -or $_.Cells[2] -cnotin $states
+        $_.Cells.Count -ne 4 -or $_.Cells -contains '' -or $_.Cells[2] -cnotin $states -or
+        ($_.Cells[2] -cin $observedStates -and $_.Cells[3] -match '^[\p{Pd}\s\x60]+$')
     })
     if (-not $evidenceRows.Count -or $invalidEvidence.Count) {
         'Ölçüt ve kanıt tablosu Doğrulama bölümünde geçerli durum ve dolu kanıt alanıyla bulunmalı.'

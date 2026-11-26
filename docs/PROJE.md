@@ -1,6 +1,6 @@
 # Proje bağlamı
 
-WorkspacePromptCreator, kısa fikir, ayrıntılı iş tarifi veya mevcut çalışma alanı için kurulum promptu üretir. [Üst prompt](../prompts/ust-prompt.md) önce kısa keşif yapar. Soru sayısını ve teslimat yapısını açık kararlar, iş türü ve hedef araç belirler. Teslimat, kararları ve doğrulama ölçütlerini taşıyan tek kopyalanabilir prompttur. Kullanıcı üretilen promptu zorunlu ANEW arşiviyle yeni hedef oturumuna verir.
+WorkspacePromptCreator, kısa fikir, ayrıntılı iş tarifi veya mevcut çalışma alanından tek kopyalanabilir prompt üretir. [Üst prompt](../prompts/ust-prompt.md) doğrudan iş çıktısı, yeni kurulum ve mevcut işi sürdürme niyetlerini ayırır. Açık kararlar, iş türü ve hedef araç soru sayısını ve teslimatı belirler. Kullanıcı promptu zorunlu ANEW arşiviyle yeni hedef oturumuna verir.
 
 Hedef oturum, ANEW’nin rol, devir ve kanıt sözleşmesini işe uyarlar. Yeni projede gerekli dosyaları kurar. Mevcut projede yerleşik talimatları, belgeleri, aktif işleri ve kontrol komutlarını kullanır. Yalnız sohbet aracında Workspace dosyalarının içeriğini kopyalanabilir verir. Yazılımda üretim ve test katmanlarını teknolojiye göre, belge odaklı işlerde uygulama ve QA adımlarını teslimat türüne göre tanımlar. Bir sonraki oturum ilk işi ve doğrulama yolunu Workspace’ten bulur.
 

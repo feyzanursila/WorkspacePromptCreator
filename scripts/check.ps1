@@ -35,6 +35,7 @@ $required = @(
     '.codex/agents/dogrulayici.toml'
     '.github/workflows/check.yml'
     'tests/PromptFormat.Tests.ps1'
+    'tests/DAVRANIS.md'
 )
 
 foreach ($path in $required) {

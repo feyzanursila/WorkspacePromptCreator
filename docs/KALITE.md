@@ -13,8 +13,13 @@ Bu deponun tam kontrolü `pwsh -NoProfile -File ./scripts/check.ps1` komutudur. 
 | Tek prompt ve ilk adım | Her örneğin son yanıtı bir kopyalama bloğu içerir. Hedef, gerekli kararları ve somut ilk eylemi bu blokta bulur. Altı bölümlü biçimde ek olarak `-PromptPath` kontrolünü çalıştır. |
 | Yetkiler ve alternatifler doğru | İncelemeci önemli bir belirsizlikte seçenek ve öneriyi, arşiv talimatında kaynak ile yetki ayrımını ve gönderim yetkisini denetler. |
 | Kanıt gerçek ve tekrar üretilebilir | Doğrulayıcı komutun kaynağını, uygun kabuğu ve bildirilen sonucu denetler. Çalışmamış kontrol için eksik girdiyi kaydeder. |
+| Beklenen sonuç kendi koşusuna bağlı | Aynı girdinin hatasız ve arızalı koşularını örnekle. Başlangıç durumu, hata noktası, beklenen etki ve kanıt her koşuda açık olur. |
+| Veri ve ortam sınırı ölçülebilir | Veri örneğinde kaynak satır, dahil ve dışlanan kayıtlar ile sonuç toplamını karşılaştır. Araç örneğinde taşınabilir çıktı ile gözlenemeyen önizlemeyi, entegrasyonda yerel simülasyon ile gerçek servis ölçütünü incele. |
+| Teslimat niyeti ve uygulama koşulu doğru | [Davranış setinde](../tests/DAVRANIS.md) basit çıktı, yeni kurulum ve mevcut işe dönüşü karşılaştır. İlk hedef eylemini ve sonraki sahibin kaydını ayrı oturumda bul. |
 
 Betik bağlantıları, beceri seçimini, salt okuma rol ayarını ve metin biçimini denetler. Geçerli hedef kurallarını, teknik iddiaları ve bağımsız oturumun gerçekten ayrıldığını incelemeci doğrular. Başarısız testte hatayı koru, testin beklentisini doğrula ve sorunu düzelt. Kayda komut, sonuç ve varsa sürüm bağlantısını ekle.
+
+`Geçti` ve `Kaldı` satırlarında yalnız tireden oluşan kanıt biçim hatasıdır. Hedefteki ilk adımın somutluğu ve kanıtın ilgili sonucu gerçekten desteklemesi davranış denemesinde değerlendirilir.
 
 ## Hedef Workspace ve üretim kontrolü
 

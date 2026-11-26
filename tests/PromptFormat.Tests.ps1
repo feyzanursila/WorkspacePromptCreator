@@ -11,6 +11,9 @@ $misplacedAttachment = ($anewNew -replace '(?m)^- Zorunlu ek: ANEW\r?\n', '').Re
 $missingRole = $anewExisting -replace '(?m)^\| QA / Tester \|[^\r\n]+\r?\n', ''
 $missingHandoff = $anewExisting.Replace('Kanıt ve sonuç → Kullanıcı', '')
 $missingEvidence = $anewNew.Replace("İlk spec’in kabul örneği ve sonradan eklenecek otomatik test", '')
+$dashEvidence = $anewNew -replace '(?m)\| Bekliyor \| [^\r\n|]+ \|(?=\r?$)', '| Geçti | - |'
+$dashFailureEvidence = $dashEvidence.Replace('| Geçti | - |', '| Kaldı | — |')
+$inlineDashEvidence = $dashEvidence.Replace('| Geçti | - |', '| Geçti | `-` |')
 $testCases = @(
     @{ Name = 'Yeni fikir'; Text = $newProject; Expected = '' }
     @{ Name = 'Mevcut depo'; Text = $existingProject; Expected = '' }
@@ -27,6 +30,9 @@ $testCases = @(
     @{ Name = 'ANEW QA rolü eksik'; Text = $missingRole; Anew = $true; Expected = 'Rol ve devir' }
     @{ Name = 'ANEW devir boş'; Text = $missingHandoff; Anew = $true; Expected = 'Rol ve devir' }
     @{ Name = 'ANEW kanıt boş'; Text = $missingEvidence; Anew = $true; Expected = 'Ölçüt ve kanıt' }
+    @{ Name = 'ANEW gözlenen başarılı sonuçta tire kanıtı'; Text = $dashEvidence; Anew = $true; Expected = 'Ölçüt ve kanıt' }
+    @{ Name = 'ANEW gözlenen başarısız sonuçta tire kanıtı'; Text = $dashFailureEvidence; Anew = $true; Expected = 'Ölçüt ve kanıt' }
+    @{ Name = 'ANEW satır içi kodda tire kanıtı'; Text = $inlineDashEvidence; Anew = $true; Expected = 'Ölçüt ve kanıt' }
     @{ Name = 'ANEW sonuç durumu geçersiz'; Text = $anewNew.Replace('| Bekliyor |', '| Varsayıldı |'); Anew = $true; Expected = 'Ölçüt ve kanıt' }
 )
 

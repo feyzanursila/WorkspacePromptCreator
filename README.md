@@ -1,6 +1,6 @@
 # WorkspacePromptCreator
 
-Kısa bir fikirden, ayrıntılı bir iş tarifinden veya mevcut depodan tek ANEW referanslı Workspace kurulum promptu üretir. Sonucu önemli ölçüde değiştirecek bir karar açıksa en fazla üç kısa soru sorar. Sonuç, işe ve araca uygun ilk teslimatı, sorumlulukları, doğrulamayı ve dosyadan devri tanımlar.
+Kısa bir fikirden, ayrıntılı bir iş tarifinden veya mevcut depodan tek ANEW referanslı prompt üretir. İsteğe göre hedef oturum doğrudan iş çıktısını hazırlar, yeni Workspace kurar ya da mevcut işe kaldığı yerden devam eder. Sonucu önemli ölçüde değiştirecek bir karar açıksa en fazla üç kısa soru sorar.
 
 ## Başla
 
@@ -20,7 +20,7 @@ pwsh -NoProfile -File ./scripts/check.ps1 -Hizli
 pwsh -NoProfile -File ./scripts/check.ps1 -PromptPath ./tests/fixtures/anew-yeni-proje.md -Anew
 ```
 
-Tam kontrol depo bağlantılarını, rol ayarlarını ve altı bölümlü kurulum promptu biçiminin olumlu ve olumsuz örneklerini sınar. `-PromptPath <dosya>` bu biçimdeki UTF-8 iç metni denetler. `-Anew` seçeneği zorunlu ek satırı ile rol ve kanıt tablolarını da kontrol eder. Diğer çıktı yapılarını [kalite sözleşmesiyle](docs/KALITE.md) değerlendir.
+Tam kontrol depo bağlantılarını, rol ayarlarını ve altı bölümlü kurulum promptu biçiminin olumlu ve olumsuz örneklerini sınar. `-PromptPath <dosya>` bu biçimdeki UTF-8 iç metni denetler. `-Anew` seçeneği zorunlu ek satırı ile rol ve kanıt tablolarını da kontrol eder. Üretilen promptları ve hedefteki sonuçları [davranış senaryolarıyla](tests/DAVRANIS.md) ayrıca değerlendir.
 
 - [Proje kapsamı](docs/PROJE.md)
 - [Rol kartları](docs/ROLLER.md)

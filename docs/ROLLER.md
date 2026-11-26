@@ -10,7 +10,7 @@
 | Doğrulayıcı | Güncel taslak, kabul ölçütleri, inceleme kararları, varsa kontrollerin gerçek sonuçları | Her ölçüt için kanıt ve geçti/kaldı/engelli sonucu. Erişim ve onay sınırlarını denetler. |
 | Kullanıcı | Açık kararlar, seçenekler, öneriler, kanıt ve kalan engeller | Kapsamı, mimariyi, önemli varsayımları ve haricî işlemleri onaylar. |
 
-`lite` modunda analiz ve yazım aynı oturumda yürüyebilir. İnceleme ve doğrulama üretimden bağımsız kalır. Tanımlı `bagimsiz-incelemeci` ve `dogrulayici` Codex ajanlarını salt okunur çalıştır veya ayrı bir salt okuma oturumuna devret. Tekil aşama kendi çıktısıyla durur. İki denetim rolü kısa işte aynı bağımsız oturumda ayrı çıktılar üretebilir.
+`lite` modunda analiz ve yazım aynı oturumda yürüyebilir. Düşük riskli ve geri alınabilir işlerde kısa kaynak/çıktı karşılaştırmasını özdenetim olarak kaydet. Risk, hedef kuralları veya kullanıcı talebi ayrı denetim gerektiriyorsa tanımlı `bagimsiz-incelemeci` ve `dogrulayici` Codex ajanlarını salt okunur çalıştır veya ayrı bir salt okuma oturumuna devret. İki denetim rolü kısa işte aynı bağımsız oturumda ayrı çıktılar üretebilir.
 
 Devirde iş kimliği, kullanıcı isteği, hedef kök, ilgili dosyalar, taslak sürümü, onay kaydı, bulgular, komut sonuçları ve sıradaki sahibi ver. Gerekli dosyalardan erişilemeyeni ve bunun hangi ölçütü engellediğini belirt.
 

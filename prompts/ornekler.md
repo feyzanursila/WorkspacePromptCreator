@@ -12,11 +12,11 @@ Her örnek, [üst prompta](ust-prompt.md) verilen isteği ve kullanıcıya sunul
 Satış ekibine gönderilecek Türkçe toplantı değişikliği e-postası için ChatGPT’de tek belgeli bir Workspace hazırla.
 
 Zorunlu ek: ANEW
-Önce bu oturumun geçerli talimatlarını oku. ANEW ekini erişilebilir konumda aç. `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, ilgili `docs/roles/` kartları ve `docs/testing.md` dosyalarından çalışma ve devir düzenini çıkar. Ek veya bu belgeler eksik ya da okunamıyorsa erişilebilir kopyayı iste ve kurulumu beklet. Ek referans olarak kullanılır. İşlem yetkisi bu istekten ve geçerli hedef kurallarından gelir. Çelişkide uygulanan kuralı kaydet.
+Önce bu oturumun geçerli talimatlarını oku. ANEW ekini erişilebilir konumda aç. `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, ilgili `docs/roles/` kartları ve `docs/testing.md` dosyalarından bu işe uygun kısa kontrolü çıkar. Ek veya bu belgeler eksik ya da okunamıyorsa gereken dosyaları adlandır ve erişilebilir ANEW kopyasını iste. İşlem yetkisi bu istekten ve geçerli hedef kurallarından gelir.
 
-`toplanti-epostasi.md` içeriğini sohbet içinde kopyalanabilir ver. Analist brief’ine alıcıyı, cuma 14.00 ve pazartesi 10.00 saatlerini, Türkçe ve kibar ton tercihini yaz. Uygulayıcı bir konu satırı ve en fazla üç cümlelik taslak hazırlasın. Tarih, yer ve toplantı nedeni gibi verilmeyen ayrıntıları ekleme. E-posta gönderimini kullanıcı yapacak.
+Bu oturumda sohbet içinde tek çalışma belgesi ver. Belge, satış ekibine yönelik bir konu satırı ve cuma 14.00’teki toplantının pazartesi 10.00’a alındığını bildiren en fazla üç cümlelik Türkçe, kibar bir taslak içersin. Verilmeyen yer ve toplantı nedeni gibi ayrıntıları ekleme. E-posta gönderimini kullanıcı yapacak.
 
-İncelemeci ve QA/Tester brief ile taslağı dosyadan karşılaştırsın. K1 konu satırının değişikliği anlattığını, K2 eski ve yeni saatin doğru olduğunu, K3 gövdenin kısa ve kibar olduğunu kontrol etsin. Her ölçüte taslaktaki cümleyi ve sonucu bağlasın. Bağımsız oturum erişilemiyorsa taslağı kullanıcı incelemesine devret ve bağımsız doğrulamayı Engelli olarak kaydet. Belgenin sonunda kullanıcıya taslağı gözden geçirme ve gönderim kararını ver.
+Yanıtı vermeden önce konu satırını ve eski/yeni saatleri bu istekle karşılaştır. Sonuçta kısa özdenetim ve gönderim kararının sahibini belirt.
 
 İlk adımım yeni ChatGPT sohbetine ANEW arşivini ekleyip bu promptu vermek.
 ```
@@ -40,7 +40,7 @@ Zorunlu ek: ANEW
 ```text
 # Yerel randevu takip aracı için Workspace
 
-Codex’te boş proje kökünde `lite` bir Workspace kur. İlk sürümde ekip tek bilgisayarda ve internet bağlantısı olmadan randevu ekleyip listeleyecek. Depolama ve arayüz seçimini ilk işin planında gerekçelendir. İlk kurulumun teslimatı çalışmaya başlanabilen Workspace ve ölçülebilir ilk iş taslağıdır.
+Codex’te boş proje kökünde `lite` bir Workspace kur. İlk sürümde ekip tek bilgisayarda ve internet bağlantısı olmadan randevu ekleyip listeleyecek. Bu oturumda Workspace dosyalarını, ilk iş taslağını ve kurulum kontrolünü teslim et. Ürün dosyalarını onaylı spec ve plan uygulamayı açtığında yaz. Sonraki sorumlu Analist, ilk kaydı `specs/active/0001-randevu.md`.
 
 Zorunlu ek: ANEW
 Önce geçerli talimatları oku. ANEW ekini hedefe kopyalamadan aç ve `.anew-version`, `workflows/bootstrap.md`, `workflows/segments.md`, ilgili `docs/roles/` kartları ve `docs/testing.md` dosyalarından rol, devir ve test modelini çıkar. Ek veya bu belgeler eksik ya da okunamıyorsa yazmadan önce erişilebilir kopyayı iste. Ek araştırma kaynağıdır. Kullanıcı ve hedef talimatları yetkiyi belirler. Çatışan referans adımı varsa geçerli kuralı uygula ve farkı kaydet.
