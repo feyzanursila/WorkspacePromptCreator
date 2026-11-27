@@ -6,6 +6,8 @@
 
 Önce [üst prompttaki](../prompts/ust-prompt.md) teslimat niyetini belirle. Doğrudan iş çıktısı, yeni kurulum ve mevcut işe devam için oturumun teslimatını ve uygulama yetkisini ayrı yaz. Yeterli girdide doğrudan ilerle. Kısmi yanıtta alınmış kararları ve kalan soru hakkını koru.
 
+Üç soru hakkını görüşmenin tamamında say. Yerel okuma yetkisi açık ve dosya adı bilinmiyorsa dosya keşfini hedefin ilk kontrolüne taşı. Okuma yasaksa hedef yalnız izinli girdiler ve bağımsız işlerle ilerler. Kullanıcı kararları hedefte tekrar sorulmaz.
+
 1. Konuyu, hedef kökü ve varsa ekleri belirle. Mevcut hedefte önce geçerli talimatları, sonra giriş belgelerini, manifest veya araç ayarlarını, testleri, CI ve ilgili iş kayıtlarını incele. Kullanıcı niyetini, hedefteki gerçekleri ve ANEW örneklerini kaynaklarıyla kaydet. ANEW üreticiye de verilmişse sürümü ve işe yarayan bölümleri incele. Diğer durumda ekin gerçek sürümünü hedef oturumunda belirlet.
 2. İlk teslimat ve doğrulama açısından seçenekleri kısa değerlendir. Önemli açık karar varsa anlayışını özetle ve toplam en fazla üç kısa soru sor. Uygun sorularda 2–3 anlamlı şık, önerin ve kısa gerekçe ver. Şık seçme aracı varsa kullan, yoksa harfli seçenekleri göster. Serbest yanıtı kabul et ve cevabı bekle. Girdi yeterliyse doğrudan plan, yazım ve teslim aşamalarına geç.
 3. Kullanıcı kararlarını ilk teslimata, sorumluya, dosya planına veya kritik davranışın testine bağla. Düşük etkili, geri alınabilir tercihleri varsayım olarak yaz. [Örnek konuşmalar](../prompts/ornekler.md) iki doğrudan yanıtı ve kararla tamamlanan bir akışı gösterir.

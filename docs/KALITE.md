@@ -21,6 +21,8 @@ Betik bağlantıları, beceri seçimini, salt okuma rol ayarını ve metin biçi
 
 `Geçti` ve `Kaldı` satırlarında yalnız tireden oluşan kanıt biçim hatasıdır. Hedefteki ilk adımın somutluğu ve kanıtın ilgili sonucu gerçekten desteklemesi davranış denemesinde değerlendirilir.
 
+Yerel giriş kontrolü, sohbet geçmişini görmeyen oturumun devri, kaynak doğrulama planı, aday eşleştirme ve gerçek kaynak doğrulaması ayrı ölçütlerdir. İlgili her birine kendi ortamını ve kanıtını bağla. Temiz devir gözleminde iş kimliği, karar sahibi, bekleyen karar, karar sonrası sorumlu ve okunan sürüm görünür olmalı. Çok kaynaklı sonuçta iddianın kaynak sürümü, konumu, uygulandığı kapsam ve karar gerekçesi bulunur. Kaynak sırasını değiştirerek kararı yeniden dene.
+
 ## Hedef Workspace ve üretim kontrolü
 
 - Yetkili hedefte bağlantıları, sözleşmedeki rol ve şablonları ve tek doğrulama girişini denetle. Yeni bir oturumun `AGENTS.md` üzerinden ilk işi, geçerli kontrolü ve sıradaki rolü bulduğunu gözlemle. Mevcut hedefte kurulum tekrarlandığında dosya ve iş kimliklerinin tekrar kullanılmasını karşılaştır.

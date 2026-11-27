@@ -41,6 +41,8 @@ Workspace’in giriş bağlantıları, rol/şablonları ve temiz oturumdan işe 
 
 Başlangıç verisi, ortam veya hata noktası beklenen sonucu değiştiriyorsa her koşuya ayrı ölçüt satırı aç. Yöntem hücresinde koşuyu, girdiyi ve beklenen etkiyi yaz. Kanıt hücresini o koşuda yürütülen komut veya gözlemle doldur. Veri analizinde sayım ve toplamı kaynağa bağla. Simülasyon ve önizleme sınırları için [üst prompttaki işe özgü doğrulamayı](ust-prompt.md) uygula.
 
+Yerel giriş kontrolü ile temiz oturum devrinin sonucu ayrı satırlara yazılır. Kaynak planını, aday eşleştirmeyi ve gerçek doğrulamayı kendi kanıtlarıyla kaydet. Çok kaynaklı işte çelişen iddiaların kapsamını ve kaynağın öncelik gerekçesini göster. Devirde kararı verecek kişiye, karar sonrası sorumluya ve incelenen sürüme yer ver.
+
 ## Devam ve ilk adım
 
 Kararların, spec ve planın, QA kanıtının ve sıradaki işin hangi dosyalarda tutulduğunu yaz. Kurulum onayına, açık engellere ve seçilen modun ilk rolüne işaret et. Son satırı `İlk adımım` ile başlat ve kullanıcının promptu ANEW ekiyle hedef kökte açacağı somut eylemi ver.
